@@ -1,0 +1,722 @@
+{
+  "created_at": "2025-10-05T10:02:44.060926",
+  "total_images": 71,
+  "class_distribution": {
+    "bacterial_blight": 24,
+    "curl_virus": 16,
+    "fussarium_wilt": 14,
+    "healthy": 17
+  },
+  "images": [
+    {
+      "id": "a5fdce2471d7",
+      "original_path": "static/uploads\\8c63153bf2614f29ba0741641dfc3227.jpeg",
+      "stored_path": "expanded_dataset\\bacterial_blight\\train\\bacterial_blight_a5fdce2471d7.jpg",
+      "class": "bacterial_blight",
+      "split": "train",
+      "confidence": 0.981331581719591,
+      "user_corrected": false,
+      "added_at": "2025-10-05T10:04:45.850906"
+    },
+    {
+      "id": "fc6148edb8c6",
+      "original_path": "static/uploads\\0d83fa4895964c2fb0a273f6db27c705.jpeg",
+      "stored_path": "expanded_dataset\\bacterial_blight\\test\\bacterial_blight_fc6148edb8c6.jpg",
+      "class": "bacterial_blight",
+      "split": "test",
+      "confidence": 0.9453080167029145,
+      "user_corrected": false,
+      "added_at": "2025-10-05T10:29:17.316195"
+    },
+    {
+      "id": "69f7f3c152a8",
+      "original_path": "static/uploads\\285c82fcb0af408ca92966c27795070a.jpeg",
+      "stored_path": "expanded_dataset\\bacterial_blight\\train\\bacterial_blight_69f7f3c152a8.jpg",
+      "class": "bacterial_blight",
+      "split": "train",
+      "confidence": 0.965827412729438,
+      "user_corrected": false,
+      "added_at": "2025-10-05T11:08:59.594790"
+    },
+    {
+      "id": "d0e17c2afa3c",
+      "original_path": "static/uploads\\3c3cb48bd6c44a1c92c654f185f37725.png",
+      "stored_path": "expanded_dataset\\bacterial_blight\\train\\bacterial_blight_d0e17c2afa3c.jpg",
+      "class": "bacterial_blight",
+      "split": "train",
+      "confidence": 0.8845571230893865,
+      "user_corrected": false,
+      "added_at": "2025-10-05T11:37:29.530234"
+    },
+    {
+      "id": "91bd8b7e0780",
+      "original_path": "static/uploads\\11e1b96907bc4f84afe263ec008985cb.jpeg",
+      "stored_path": "expanded_dataset\\curl_virus\\train\\curl_virus_91bd8b7e0780.jpg",
+      "class": "curl_virus",
+      "split": "train",
+      "confidence": 0.9793739448223954,
+      "user_corrected": false,
+      "added_at": "2025-10-05T12:47:05.535819"
+    },
+    {
+      "id": "46d3dac3220a",
+      "original_path": "static/uploads\\fe9ae52021ff4e3c82e0b7a2bb4a5635.png",
+      "stored_path": "expanded_dataset\\fussarium_wilt\\train\\fussarium_wilt_46d3dac3220a.jpg",
+      "class": "fussarium_wilt",
+      "split": "train",
+      "confidence": 0.946954036449322,
+      "user_corrected": false,
+      "added_at": "2025-10-05T20:50:35.311357"
+    },
+    {
+      "id": "535b7c864290",
+      "original_path": "static/uploads\\2a516459162647629a897132ba5f2a57.png",
+      "stored_path": "expanded_dataset\\healthy\\train\\healthy_535b7c864290.jpg",
+      "class": "healthy",
+      "split": "train",
+      "confidence": 0.9846863137842774,
+      "user_corrected": false,
+      "added_at": "2025-10-05T20:56:51.128665"
+    },
+    {
+      "id": "5dac73bcf4ea",
+      "original_path": "static/uploads\\a489fdcf32df451aaa70d29b99bbc0cb.png",
+      "stored_path": "expanded_dataset\\healthy\\val\\healthy_5dac73bcf4ea.jpg",
+      "class": "healthy",
+      "split": "val",
+      "confidence": 0.8661533104506968,
+      "user_corrected": false,
+      "added_at": "2025-10-05T21:00:10.611870"
+    },
+    {
+      "id": "aeb7d52b493d",
+      "original_path": "static/uploads\\b47b1badefbe4c009c25cab78c3ab177.png",
+      "stored_path": "expanded_dataset\\fussarium_wilt\\test\\fussarium_wilt_aeb7d52b493d.jpg",
+      "class": "fussarium_wilt",
+      "split": "test",
+      "confidence": 0.93514036351305,
+      "user_corrected": false,
+      "added_at": "2025-10-05T21:04:03.182759"
+    },
+    {
+      "id": "12a2c5344520",
+      "original_path": "static/uploads\\f070b79108ae48f9b1e89f69ebaca5e9.png",
+      "stored_path": "expanded_dataset\\fussarium_wilt\\val\\fussarium_wilt_12a2c5344520.jpg",
+      "class": "fussarium_wilt",
+      "split": "val",
+      "confidence": 0.9686223895108816,
+      "user_corrected": false,
+      "added_at": "2025-10-05T21:11:18.866319"
+    },
+    {
+      "id": "56c43bba464a",
+      "original_path": "static/uploads\\cf940dd8344841ec9d1cdd823504f10f.png",
+      "stored_path": "expanded_dataset\\healthy\\train\\healthy_56c43bba464a.jpg",
+      "class": "healthy",
+      "split": "train",
+      "confidence": 0.9672702009540897,
+      "user_corrected": false,
+      "added_at": "2025-10-05T21:13:37.910640"
+    },
+    {
+      "id": "bf444bec4bb6",
+      "original_path": "static/uploads\\6ccdce232d4d4294bec815a494e14c2a.png",
+      "stored_path": "expanded_dataset\\bacterial_blight\\train\\bacterial_blight_bf444bec4bb6.jpg",
+      "class": "bacterial_blight",
+      "split": "train",
+      "confidence": 0.9669429140209459,
+      "user_corrected": false,
+      "added_at": "2025-10-05T21:21:52.665062"
+    },
+    {
+      "id": "3437a5876595",
+      "original_path": "static/uploads\\70ac6c31eaf147719dec0e32f101cd86.png",
+      "stored_path": "expanded_dataset\\bacterial_blight\\train\\bacterial_blight_3437a5876595.jpg",
+      "class": "bacterial_blight",
+      "split": "train",
+      "confidence": 0.957102071400106,
+      "user_corrected": false,
+      "added_at": "2025-10-05T21:32:06.702778"
+    },
+    {
+      "id": "1b4f22af2fb4",
+      "original_path": "static/uploads\\181f8e169d004809b23cd839b52ded97.png",
+      "stored_path": "expanded_dataset\\curl_virus\\test\\curl_virus_1b4f22af2fb4.jpg",
+      "class": "curl_virus",
+      "split": "test",
+      "confidence": 0.9563839942116747,
+      "user_corrected": false,
+      "added_at": "2025-10-05T21:32:30.908518"
+    },
+    {
+      "id": "9f2366e8bff2",
+      "original_path": "static/uploads\\0038129a157e47bb8894ec8ca389ac12.jpeg",
+      "stored_path": "expanded_dataset\\bacterial_blight\\train\\bacterial_blight_9f2366e8bff2.jpg",
+      "class": "bacterial_blight",
+      "split": "train",
+      "confidence": 0.8684352903371806,
+      "user_corrected": false,
+      "added_at": "2025-10-07T16:01:29.709893"
+    },
+    {
+      "id": "83f121e68773",
+      "original_path": "static/uploads\\7a4c72edb9c544c98bca768133d7d856.jpeg",
+      "stored_path": "expanded_dataset\\curl_virus\\train\\curl_virus_83f121e68773.jpg",
+      "class": "curl_virus",
+      "split": "train",
+      "confidence": 0.9435331991099701,
+      "user_corrected": false,
+      "added_at": "2025-10-07T16:02:54.425898"
+    },
+    {
+      "id": "ca53ccc2c3a2",
+      "original_path": "static/uploads\\5ec23bded25c4369a4fddd8af5f70c84.png",
+      "stored_path": "expanded_dataset\\bacterial_blight\\train\\bacterial_blight_ca53ccc2c3a2.jpg",
+      "class": "bacterial_blight",
+      "split": "train",
+      "confidence": 0.8808786837886782,
+      "user_corrected": false,
+      "added_at": "2025-10-07T16:03:56.117663"
+    },
+    {
+      "id": "0303eb1521bb",
+      "original_path": "static/uploads\\ce97851421914471bf978c3bd26f3a4d.jpeg",
+      "stored_path": "expanded_dataset\\healthy\\train\\healthy_0303eb1521bb.jpg",
+      "class": "healthy",
+      "split": "train",
+      "confidence": 0.9078192883190074,
+      "user_corrected": false,
+      "added_at": "2025-10-07T16:05:15.061168"
+    },
+    {
+      "id": "4b8c146d77dc",
+      "original_path": "static/uploads\\e77cde88039f40aa8da0cc7fc2572259.jpeg",
+      "stored_path": "expanded_dataset\\fussarium_wilt\\train\\fussarium_wilt_4b8c146d77dc.jpg",
+      "class": "fussarium_wilt",
+      "split": "train",
+      "confidence": 0.979457828153952,
+      "user_corrected": false,
+      "added_at": "2025-10-07T19:23:44.040831"
+    },
+    {
+      "id": "02f8628d62f3",
+      "original_path": "static/uploads\\1780fa9ab8e6435391f1d869826a4078.jpeg",
+      "stored_path": "expanded_dataset\\bacterial_blight\\train\\bacterial_blight_02f8628d62f3.jpg",
+      "class": "bacterial_blight",
+      "split": "train",
+      "confidence": 0.9518448657485291,
+      "user_corrected": false,
+      "added_at": "2025-10-07T19:33:06.448513"
+    },
+    {
+      "id": "f75def87fa25",
+      "original_path": "static/uploads\\bb213f79d9664115a5e6b74148a9e78b.jpeg",
+      "stored_path": "expanded_dataset\\healthy\\train\\healthy_f75def87fa25.jpg",
+      "class": "healthy",
+      "split": "train",
+      "confidence": 0.9736770469724702,
+      "user_corrected": false,
+      "added_at": "2025-10-07T19:36:20.858556"
+    },
+    {
+      "id": "327213682a2f",
+      "original_path": "static/uploads\\78d35b93c94e455cb0b9fd8ed9ec5ca4.png",
+      "stored_path": "expanded_dataset\\curl_virus\\train\\curl_virus_327213682a2f.jpg",
+      "class": "curl_virus",
+      "split": "train",
+      "confidence": 0.8981552493687531,
+      "user_corrected": false,
+      "added_at": "2025-10-07T19:36:46.445291"
+    },
+    {
+      "id": "0e27df9dab3e",
+      "original_path": "static/uploads\\23a476d932ac41ca9ddce705012e38cc.png",
+      "stored_path": "expanded_dataset\\curl_virus\\train\\curl_virus_0e27df9dab3e.jpg",
+      "class": "curl_virus",
+      "split": "train",
+      "confidence": 0.9788422076353517,
+      "user_corrected": false,
+      "added_at": "2025-10-07T19:38:21.586959"
+    },
+    {
+      "id": "2d4dbcd447dc",
+      "original_path": "static/uploads\\f4e5165d9d4e49259736a273d8022fd1.jpeg",
+      "stored_path": "expanded_dataset\\curl_virus\\train\\curl_virus_2d4dbcd447dc.jpg",
+      "class": "curl_virus",
+      "split": "train",
+      "confidence": 0.8680105731705723,
+      "user_corrected": false,
+      "added_at": "2025-10-07T19:42:13.363954"
+    },
+    {
+      "id": "55e3028400bc",
+      "original_path": "static/uploads\\e04120bb201c4bd6a0a1d8f358612c93.jpeg",
+      "stored_path": "expanded_dataset\\healthy\\train\\healthy_55e3028400bc.jpg",
+      "class": "healthy",
+      "split": "train",
+      "confidence": 0.8705829330794805,
+      "user_corrected": false,
+      "added_at": "2025-10-07T19:44:43.363717"
+    },
+    {
+      "id": "48570f55dbce",
+      "original_path": "static/uploads\\bc564644bbf6402997088eba307aa78d.jpeg",
+      "stored_path": "expanded_dataset\\healthy\\train\\healthy_48570f55dbce.jpg",
+      "class": "healthy",
+      "split": "train",
+      "confidence": 0.9218628345565385,
+      "user_corrected": false,
+      "added_at": "2025-10-07T19:45:57.533082"
+    },
+    {
+      "id": "d0a0fb2300ae",
+      "original_path": "static/uploads\\68a5f09f52e34d4a98e5f71ad4d077b3.jpeg",
+      "stored_path": "expanded_dataset\\bacterial_blight\\train\\bacterial_blight_d0a0fb2300ae.jpg",
+      "class": "bacterial_blight",
+      "split": "train",
+      "confidence": 0.9621157454790691,
+      "user_corrected": false,
+      "added_at": "2025-10-07T19:50:51.882149"
+    },
+    {
+      "id": "a1f4a3cd1d26",
+      "original_path": "static/uploads\\6e4716995b744550b466c4a432071434.jpeg",
+      "stored_path": "expanded_dataset\\curl_virus\\train\\curl_virus_a1f4a3cd1d26.jpg",
+      "class": "curl_virus",
+      "split": "train",
+      "confidence": 0.9480809490775536,
+      "user_corrected": false,
+      "added_at": "2025-10-07T19:51:39.737365"
+    },
+    {
+      "id": "8fb2eb1cd087",
+      "original_path": "static/uploads\\28f728f086c74bf29d4b430a292163cf.jpeg",
+      "stored_path": "expanded_dataset\\curl_virus\\val\\curl_virus_8fb2eb1cd087.jpg",
+      "class": "curl_virus",
+      "split": "val",
+      "confidence": 0.8684532331761191,
+      "user_corrected": false,
+      "added_at": "2025-10-07T19:55:42.310257"
+    },
+    {
+      "id": "ad1ee143c228",
+      "original_path": "static/uploads\\89fec61b115f4b57a923792edb4ec1e4.jpeg",
+      "stored_path": "expanded_dataset\\fussarium_wilt\\train\\fussarium_wilt_ad1ee143c228.jpg",
+      "class": "fussarium_wilt",
+      "split": "train",
+      "confidence": 0.9465768749251784,
+      "user_corrected": false,
+      "added_at": "2025-10-07T20:02:41.417048"
+    },
+    {
+      "id": "995ef25d1a90",
+      "original_path": "static/uploads\\17e44499a94746a89ed77f70dcd16ad9.jpeg",
+      "stored_path": "expanded_dataset\\healthy\\train\\healthy_995ef25d1a90.jpg",
+      "class": "healthy",
+      "split": "train",
+      "confidence": 0.8850261677510661,
+      "user_corrected": false,
+      "added_at": "2025-10-07T20:05:57.611737"
+    },
+    {
+      "id": "6a0d94425347",
+      "original_path": "static/uploads\\4376f43dfbcf47cd8d74e1658831e224.jpeg",
+      "stored_path": "expanded_dataset\\bacterial_blight\\test\\bacterial_blight_6a0d94425347.jpg",
+      "class": "bacterial_blight",
+      "split": "test",
+      "confidence": 0.8667011286886089,
+      "user_corrected": false,
+      "added_at": "2025-10-07T20:20:17.122874"
+    },
+    {
+      "id": "45795fbe793d",
+      "original_path": "static/uploads\\48ed9ee7685a42b3858ea8a489bf52b6.jpeg",
+      "stored_path": "expanded_dataset\\healthy\\train\\healthy_45795fbe793d.jpg",
+      "class": "healthy",
+      "split": "train",
+      "confidence": 0.9887913974160825,
+      "user_corrected": false,
+      "added_at": "2025-10-07T20:26:10.342293"
+    },
+    {
+      "id": "8ff938fd0b43",
+      "original_path": "static/uploads\\0e464e29050f48539e5e37e34837ff1b.jpeg",
+      "stored_path": "expanded_dataset\\bacterial_blight\\train\\bacterial_blight_8ff938fd0b43.jpg",
+      "class": "bacterial_blight",
+      "split": "train",
+      "confidence": 0.9211903252553162,
+      "user_corrected": false,
+      "added_at": "2025-10-07T20:31:29.361305"
+    },
+    {
+      "id": "0f3c4b22ddbc",
+      "original_path": "static/uploads\\a64037ba0ab84e87ae2b7ba583368675.jpeg",
+      "stored_path": "expanded_dataset\\healthy\\test\\healthy_0f3c4b22ddbc.jpg",
+      "class": "healthy",
+      "split": "test",
+      "confidence": 0.9781629835728423,
+      "user_corrected": false,
+      "added_at": "2025-10-07T20:36:26.212221"
+    },
+    {
+      "id": "5bce083fd35e",
+      "original_path": "static/uploads\\ce72d84b6d044055b74487a104256f90.jpeg",
+      "stored_path": "expanded_dataset\\bacterial_blight\\test\\bacterial_blight_5bce083fd35e.jpg",
+      "class": "bacterial_blight",
+      "split": "test",
+      "confidence": 0.9489221111529974,
+      "user_corrected": false,
+      "added_at": "2025-10-07T20:39:36.509806"
+    },
+    {
+      "id": "8f3d47b484e3",
+      "original_path": "static/uploads\\a48a8af22d4a4b72a2291087829a47c3.jpeg",
+      "stored_path": "expanded_dataset\\bacterial_blight\\train\\bacterial_blight_8f3d47b484e3.jpg",
+      "class": "bacterial_blight",
+      "split": "train",
+      "confidence": 0.9748364866845423,
+      "user_corrected": false,
+      "added_at": "2025-10-07T21:05:21.602244"
+    },
+    {
+      "id": "377e5e92d6ed",
+      "original_path": "static/uploads\\04f28133bad948cb96b67b329e86a430.jpeg",
+      "stored_path": "expanded_dataset\\healthy\\train\\healthy_377e5e92d6ed.jpg",
+      "class": "healthy",
+      "split": "train",
+      "confidence": 0.9451017853517745,
+      "user_corrected": false,
+      "added_at": "2025-10-07T21:09:59.854115"
+    },
+    {
+      "id": "ddc5b8108e41",
+      "original_path": "static/uploads\\c9f6a89b1b374bd78e72571e3fa5c148.jpeg",
+      "stored_path": "expanded_dataset\\fussarium_wilt\\val\\fussarium_wilt_ddc5b8108e41.jpg",
+      "class": "fussarium_wilt",
+      "split": "val",
+      "confidence": 0.9735102570059962,
+      "user_corrected": false,
+      "added_at": "2025-10-07T21:19:14.902090"
+    },
+    {
+      "id": "9b8ce78665fc",
+      "original_path": "static/uploads\\6aa2c7aa134b4cd390e1db79625cf41e.jpeg",
+      "stored_path": "expanded_dataset\\fussarium_wilt\\train\\fussarium_wilt_9b8ce78665fc.jpg",
+      "class": "fussarium_wilt",
+      "split": "train",
+      "confidence": 0.9573690133111501,
+      "user_corrected": false,
+      "added_at": "2025-10-07T21:20:37.202684"
+    },
+    {
+      "id": "d3ceb57ecbec",
+      "original_path": "static/uploads\\f7fb933ed5304442855ddbe4757d6330.jpeg",
+      "stored_path": "expanded_dataset\\curl_virus\\train\\curl_virus_d3ceb57ecbec.jpg",
+      "class": "curl_virus",
+      "split": "train",
+      "confidence": 0.8975346606003067,
+      "user_corrected": false,
+      "added_at": "2025-10-07T22:52:02.822240"
+    },
+    {
+      "id": "a54f9839935d",
+      "original_path": "static/uploads\\2f2cda3f37bf490faa5d93e9a3da0325.png",
+      "stored_path": "expanded_dataset\\bacterial_blight\\train\\bacterial_blight_a54f9839935d.jpg",
+      "class": "bacterial_blight",
+      "split": "train",
+      "confidence": 0.9868623195689814,
+      "user_corrected": false,
+      "added_at": "2025-10-08T06:28:35.268242"
+    },
+    {
+      "id": "33d7ab5b2af7",
+      "original_path": "static/uploads\\aedb0e29f42744fe9ff96a3c23f2c757.jpeg",
+      "stored_path": "expanded_dataset\\healthy\\train\\healthy_33d7ab5b2af7.jpg",
+      "class": "healthy",
+      "split": "train",
+      "confidence": 0.9016542462880476,
+      "user_corrected": false,
+      "added_at": "2025-10-08T13:59:27.427952"
+    },
+    {
+      "id": "1dcc6ffe8481",
+      "original_path": "static/uploads\\b60b2d4a7d3046b797c38c6f3b04895b.jpeg",
+      "stored_path": "expanded_dataset\\fussarium_wilt\\train\\fussarium_wilt_1dcc6ffe8481.jpg",
+      "class": "fussarium_wilt",
+      "split": "train",
+      "confidence": 0.988730467709001,
+      "user_corrected": false,
+      "added_at": "2025-10-08T14:19:29.573639"
+    },
+    {
+      "id": "4eb281ec9c6b",
+      "original_path": "static/uploads\\7bc0d96ac3b240e989c067cf232126c7.jpg",
+      "stored_path": "expanded_dataset\\fussarium_wilt\\train\\fussarium_wilt_4eb281ec9c6b.jpg",
+      "class": "fussarium_wilt",
+      "split": "train",
+      "confidence": 0.9317148393372945,
+      "user_corrected": false,
+      "added_at": "2025-10-08T14:50:07.276987"
+    },
+    {
+      "id": "654a3b0402da",
+      "original_path": "static/uploads\\975ff8d446a74b3581c92766011dedf3.png",
+      "stored_path": "expanded_dataset\\curl_virus\\train\\curl_virus_654a3b0402da.jpg",
+      "class": "curl_virus",
+      "split": "train",
+      "confidence": 0.9322064666048276,
+      "user_corrected": false,
+      "added_at": "2025-10-08T15:06:53.304839"
+    },
+    {
+      "id": "81325c9eacb7",
+      "original_path": "static/uploads\\f9b061027a0b4cf6a14113d46f962a1d.jpg",
+      "stored_path": "expanded_dataset\\fussarium_wilt\\train\\fussarium_wilt_81325c9eacb7.jpg",
+      "class": "fussarium_wilt",
+      "split": "train",
+      "confidence": 0.8534396815741865,
+      "user_corrected": false,
+      "added_at": "2025-10-08T15:26:53.974243"
+    },
+    {
+      "id": "c785ab2f9ff9",
+      "original_path": "static/uploads\\c0f3b737b485497d80cc0c005d1e7b33.jpg",
+      "stored_path": "expanded_dataset\\curl_virus\\train\\curl_virus_c785ab2f9ff9.jpg",
+      "class": "curl_virus",
+      "split": "train",
+      "confidence": 0.8826692074960085,
+      "user_corrected": false,
+      "added_at": "2025-10-08T15:43:56.355361"
+    },
+    {
+      "id": "0917f97dcaee",
+      "original_path": "static/uploads\\7f878adaade243bea5d4eadd60fbc4a6.jpg",
+      "stored_path": "expanded_dataset\\fussarium_wilt\\train\\fussarium_wilt_0917f97dcaee.jpg",
+      "class": "fussarium_wilt",
+      "split": "train",
+      "confidence": 0.969628327912901,
+      "user_corrected": false,
+      "added_at": "2025-10-08T15:49:17.447569"
+    },
+    {
+      "id": "bbd067b7b7b5",
+      "original_path": "static/uploads\\b980a13f904f46efb7259fdfd0ba0f63.png",
+      "stored_path": "expanded_dataset\\curl_virus\\train\\curl_virus_bbd067b7b7b5.jpg",
+      "class": "curl_virus",
+      "split": "train",
+      "confidence": 0.9251922664909022,
+      "user_corrected": false,
+      "added_at": "2025-10-08T21:30:18.939315"
+    },
+    {
+      "id": "6fd0ac76b72a",
+      "original_path": "static/uploads\\8a24ebe9761f4eeaa44781ff821af3ab.png",
+      "stored_path": "expanded_dataset\\curl_virus\\train\\curl_virus_6fd0ac76b72a.jpg",
+      "class": "curl_virus",
+      "split": "train",
+      "confidence": 0.8915167937977411,
+      "user_corrected": false,
+      "added_at": "2025-10-08T21:44:51.179278"
+    },
+    {
+      "id": "055258b86b0d",
+      "original_path": "static/uploads\\6f3abe80ad604d7e8d01967648f1ab42.png",
+      "stored_path": "expanded_dataset\\healthy\\train\\healthy_055258b86b0d.jpg",
+      "class": "healthy",
+      "split": "train",
+      "confidence": 0.8619270452537209,
+      "user_corrected": false,
+      "added_at": "2025-10-08T21:56:09.567926"
+    },
+    {
+      "id": "787bb7627fc0",
+      "original_path": "static/uploads\\a51adf7a3cf448c88d6b8377abaa46ed.png",
+      "stored_path": "expanded_dataset\\curl_virus\\train\\curl_virus_787bb7627fc0.jpg",
+      "class": "curl_virus",
+      "split": "train",
+      "confidence": 0.9316010654804938,
+      "user_corrected": false,
+      "added_at": "2025-10-08T22:05:05.797033"
+    },
+    {
+      "id": "beb2bc675058",
+      "original_path": "static/uploads\\495e200ff41a4be9899cedf929b02cc4.png",
+      "stored_path": "expanded_dataset\\bacterial_blight\\train\\bacterial_blight_beb2bc675058.jpg",
+      "class": "bacterial_blight",
+      "split": "train",
+      "confidence": 0.9679234003395032,
+      "user_corrected": false,
+      "added_at": "2025-10-08T22:10:49.186559"
+    },
+    {
+      "id": "99a335a9d864",
+      "original_path": "static/uploads\\e5797730a3bd4039b9062e32969e56ea.png",
+      "stored_path": "expanded_dataset\\healthy\\train\\healthy_99a335a9d864.jpg",
+      "class": "healthy",
+      "split": "train",
+      "confidence": 0.9540860882161615,
+      "user_corrected": false,
+      "added_at": "2025-10-08T22:12:21.326453"
+    },
+    {
+      "id": "b9a0f541de83",
+      "original_path": "static/uploads\\39617096ae8e48859d31046b42f2a101.png",
+      "stored_path": "expanded_dataset\\fussarium_wilt\\train\\fussarium_wilt_b9a0f541de83.jpg",
+      "class": "fussarium_wilt",
+      "split": "train",
+      "confidence": 0.8553185351539014,
+      "user_corrected": false,
+      "added_at": "2025-10-08T22:15:50.576560"
+    },
+    {
+      "id": "25efe2232066",
+      "original_path": "static/uploads\\3c813bc9d4624123aae569c8975c9693.jpeg",
+      "stored_path": "expanded_dataset\\bacterial_blight\\train\\bacterial_blight_25efe2232066.jpg",
+      "class": "bacterial_blight",
+      "split": "train",
+      "confidence": 0.9259247658209614,
+      "user_corrected": false,
+      "added_at": "2025-10-09T14:33:30.903544"
+    },
+    {
+      "id": "31871c9a7f05",
+      "original_path": "static/uploads\\953329c2b88345dba88b2cc760582465.png",
+      "stored_path": "expanded_dataset\\healthy\\train\\healthy_31871c9a7f05.jpg",
+      "class": "healthy",
+      "split": "train",
+      "confidence": 0.9393064469072436,
+      "user_corrected": false,
+      "added_at": "2025-10-09T14:45:29.932746"
+    },
+    {
+      "id": "f427a71d89a4",
+      "original_path": "uploads\\bactetial.jpg",
+      "stored_path": "expanded_dataset\\healthy\\train\\healthy_f427a71d89a4.jpg",
+      "class": "healthy",
+      "split": "train",
+      "confidence": 0.9188537339386822,
+      "user_corrected": false,
+      "added_at": "2025-10-09T15:43:54.089093"
+    },
+    {
+      "id": "b81ad2c1553f",
+      "original_path": "uploads\\cotton2.png",
+      "stored_path": "expanded_dataset\\bacterial_blight\\train\\bacterial_blight_b81ad2c1553f.jpg",
+      "class": "bacterial_blight",
+      "split": "train",
+      "confidence": 0.85,
+      "user_corrected": false,
+      "added_at": "2025-10-09T15:48:54.600428"
+    },
+    {
+      "id": "f0fbae2326e6",
+      "original_path": "uploads\\bactetial.jpg",
+      "stored_path": "expanded_dataset\\bacterial_blight\\train\\bacterial_blight_f0fbae2326e6.jpg",
+      "class": "bacterial_blight",
+      "split": "train",
+      "confidence": 0.75,
+      "user_corrected": false,
+      "added_at": "2025-10-09T16:01:30.068537"
+    },
+    {
+      "id": "9c663f732c6e",
+      "original_path": "uploads\\bactetial.jpg",
+      "stored_path": "expanded_dataset\\bacterial_blight\\val\\bacterial_blight_9c663f732c6e.jpg",
+      "class": "bacterial_blight",
+      "split": "val",
+      "confidence": 0.85,
+      "user_corrected": false,
+      "added_at": "2025-10-09T16:07:01.562315"
+    },
+    {
+      "id": "609cbadb4ccf",
+      "original_path": "uploads\\bactetial.jpg",
+      "stored_path": "expanded_dataset\\bacterial_blight\\train\\bacterial_blight_609cbadb4ccf.jpg",
+      "class": "bacterial_blight",
+      "split": "train",
+      "confidence": 0.85,
+      "user_corrected": false,
+      "added_at": "2025-10-09T16:21:47.170052"
+    },
+    {
+      "id": "d659e6b22954",
+      "original_path": "uploads\\bactetial.jpg",
+      "stored_path": "expanded_dataset\\bacterial_blight\\train\\bacterial_blight_d659e6b22954.jpg",
+      "class": "bacterial_blight",
+      "split": "train",
+      "confidence": 0.85,
+      "user_corrected": false,
+      "added_at": "2025-10-09T16:32:53.602613"
+    },
+    {
+      "id": "87ebad6de861",
+      "original_path": "uploads\\cotton2.png",
+      "stored_path": "expanded_dataset\\bacterial_blight\\val\\bacterial_blight_87ebad6de861.jpg",
+      "class": "bacterial_blight",
+      "split": "val",
+      "confidence": 0.85,
+      "user_corrected": false,
+      "added_at": "2025-10-14T11:05:38.593970"
+    },
+    {
+      "id": "c0d608fed8bc",
+      "original_path": "uploads\\bactetial.jpg",
+      "stored_path": "expanded_dataset\\bacterial_blight\\train\\bacterial_blight_c0d608fed8bc.jpg",
+      "class": "bacterial_blight",
+      "split": "train",
+      "confidence": 0.85,
+      "user_corrected": false,
+      "added_at": "2025-10-14T11:11:15.797850"
+    },
+    {
+      "id": "11d6ba29dff7",
+      "original_path": "uploads\\WhatsApp Image 2025-10-04 at 2.31.53 PM.jpeg",
+      "stored_path": "expanded_dataset\\curl_virus\\test\\curl_virus_11d6ba29dff7.jpg",
+      "class": "curl_virus",
+      "split": "test",
+      "confidence": 0.85,
+      "user_corrected": false,
+      "added_at": "2025-10-14T11:28:07.997073"
+    },
+    {
+      "id": "3706371b9d48",
+      "original_path": "uploads\\WhatsApp Image 2025-10-04 at 2.30.43 PM.jpeg",
+      "stored_path": "expanded_dataset\\curl_virus\\train\\curl_virus_3706371b9d48.jpg",
+      "class": "curl_virus",
+      "split": "train",
+      "confidence": 0.8929515531522032,
+      "user_corrected": false,
+      "added_at": "2025-10-14T11:29:22.967522"
+    },
+    {
+      "id": "fa8894431291",
+      "original_path": "uploads\\WhatsApp Image 2025-10-04 at 4.07.33 PM (2).jpeg",
+      "stored_path": "expanded_dataset\\fussarium_wilt\\train\\fussarium_wilt_fa8894431291.jpg",
+      "class": "fussarium_wilt",
+      "split": "train",
+      "confidence": 0.9748766836078571,
+      "user_corrected": false,
+      "added_at": "2025-10-14T11:30:27.785930"
+    },
+    {
+      "id": "22ad4c6bb30c",
+      "original_path": "uploads\\White Minimalist Profile LinkedIn Banner.png",
+      "stored_path": "expanded_dataset\\fussarium_wilt\\train\\fussarium_wilt_22ad4c6bb30c.jpg",
+      "class": "fussarium_wilt",
+      "split": "train",
+      "confidence": 0.9687364442690386,
+      "user_corrected": false,
+      "added_at": "2025-11-27T08:51:53.708098"
+    },
+    {
+      "id": "889d09e98b66",
+      "original_path": "uploads\\White Minimalist Profile LinkedIn Banner.png",
+      "stored_path": "expanded_dataset\\healthy\\train\\healthy_889d09e98b66.jpg",
+      "class": "healthy",
+      "split": "train",
+      "confidence": 0.9,
+      "user_corrected": false,
+      "added_at": "2025-11-27T09:05:58.527997"
+    }
+  ]
+}

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cotton Leaf Disease Analyzer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .upload-area {
+            border: 3px dashed #ccc;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.3s ease;
+            background-color: #f8f9fa;
+        }
+        
+        .upload-area:hover {
+            border-color: #0d6efd;
+            background-color: #e3f2fd;
+        }
+        
+        .upload-area.dragover {
+            border-color: #0d6efd;
+            background-color: #e3f2fd;
+        }
+        
+        .disease-card {
+            transition: transform 0.3s ease;
+        }
+        
+        .disease-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .symptom-list li {
+            margin-bottom: 8px;
+        }
+        
+        .recovery-step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        
+        .step-number {
+            background-color: #0d6efd;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .confidence-badge {
+            font-size: 1.2rem;
+        }
+        
+        .disease-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('index') }}">
+                <i class="fas fa-seedling me-2"></i>Cotton Leaf Disease Analyzer
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="{{ url_for('index') }}">
+                            <i class="fas fa-home me-1"></i>Home
+                        </a>
+                    </li>
+                    <!-- Removed dashboard link since there's no dashboard route -->
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="container py-5">
+        <!-- Header -->
+        <div class="row mb-5">
+            <div class="col-12 text-center">
+                <h1 class="display-4 fw-bold text-primary">
+                    <i class="fas fa-leaf me-3"></i>Advanced Cotton Leaf Disease Analyzer
+                </h1>
+                <p class="lead text-muted">
+                    Upload a photo of a cotton leaf to get detailed disease analysis, symptoms, recovery suggestions, 
+                    fertilizer recommendations, and crop information with shadow removal preprocessing
+                </p>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <!-- Upload Card -->
+                <div class="card shadow-lg mb-5">
+                    <div class="card-body p-5">
+                        <h2 class="card-title text-center mb-4">
+                            <i class="fas fa-cloud-upload-alt text-primary me-2"></i>Upload Cotton Leaf Image
+                        </h2>
+                        
+                        <!-- Flash Messages -->
+                        {% with messages = get_flashed_messages() %}
+                            {% if messages %}
+                                {% for message in messages %}
+                                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                        <i class="fas fa-exclamation-circle me-2"></i>{{ message }}
+                                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                    </div>
+                                {% endfor %}
+                            {% endif %}
+                        {% endwith %}
+                        
+                        <!-- Upload Form -->
+                        <form action="{{ url_for('upload_file') }}" method="post" enctype="multipart/form-data" id="uploadForm">
+                            <div class="upload-area mb-4" id="uploadArea">
+                                <i class="fas fa-file-image fa-3x text-muted mb-3"></i>
+                                <h4 class="text-muted">Drag & Drop your image here</h4>
+                                <p class="text-muted">or</p>
+                                <button type="button" class="btn btn-primary btn-lg" id="browseButton">
+                                    <i class="fas fa-folder-open me-2"></i>Browse Files
+                                </button>
+                                <input type="file" name="file" id="fileInput" class="d-none" accept="image/*">
+                                <p class="mt-3 text-muted">
+                                    <small>Supported formats: JPG, JPEG, PNG, GIF (Max 16MB)</small>
+                                </p>
+                            </div>
+                            
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-success btn-lg" id="analyzeButton" disabled>
+                                    <i class="fas fa-search me-2"></i>Analyze Leaf
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- Advanced Features -->
+                <div class="row mb-5">
+                    <div class="col-12">
+                        <h3 class="text-center mb-4">
+                            <i class="fas fa-star me-2 text-warning"></i>Advanced Features
+                        </h3>
+                        <div class="row">
+                            <div class="col-md-4 mb-4">
+                                <div class="card h-100 text-center disease-card">
+                                    <div class="card-body">
+                                        <div class="feature-icon text-primary">
+                                            <i class="fas fa-magic"></i>
+                                        </div>
+                                        <h5 class="card-title">Shadow Removal</h5>
+                                        <p class="card-text">Advanced preprocessing removes shadows for better analysis accuracy.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-4 mb-4">
+                                <div class="card h-100 text-center disease-card">
+                                    <div class="card-body">
+                                        <div class="feature-icon text-success">
+                                            <i class="fas fa-database"></i>
+                                        </div>
+                                        <h5 class="card-title">Dataset Expansion</h5>
+                                        <p class="card-text">New images automatically added to dataset for continuous model improvement.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-4 mb-4">
+                                <div class="card h-100 text-center disease-card">
+                                    <div class="card-body">
+                                        <div class="feature-icon text-info">
+                                            <i class="fas fa-seedling"></i>
+                                        </div>
+                                        <h5 class="card-title">Fertilizer Recommendations</h5>
+                                        <p class="card-text">Get specific fertilizer recommendations based on disease diagnosis.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Information Section -->
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100 disease-card">
+                            <div class="card-body text-center">
+                                <div class="disease-icon text-success">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <h5 class="card-title">Healthy Leaves</h5>
+                                <p class="card-text">Get confirmation that your plants are disease-free and learn best practices for maintaining plant health.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100 disease-card">
+                            <div class="card-body text-center">
+                                <div class="disease-icon text-warning">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                </div>
+                                <h5 class="card-title">Early Detection</h5>
+                                <p class="card-text">Identify diseases in their early stages when treatment is most effective.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100 disease-card">
+                            <div class="card-body text-center">
+                                <div class="disease-icon text-danger">
+                                    <i class="fas fa-first-aid"></i>
+                                </div>
+                                <h5 class="card-title">Treatment Guidance</h5>
+                                <p class="card-text">Receive detailed recovery suggestions and prevention methods for each identified disease.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="row mt-5">
+            <div class="col-12 text-center text-muted">
+                <p>Powered by Advanced CNN, YOLOv8, and LLM Technology</p>
+                <p class="small">© 2025 Cotton Leaf Disease Analysis System</p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // File upload handling
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const browseButton = document.getElementById('browseButton');
+        const analyzeButton = document.getElementById('analyzeButton');
+        
+        // Browse button click event
+        browseButton.addEventListener('click', () => {
+            fileInput.click();
+        });
+        
+        // File input change event
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                analyzeButton.disabled = false;
+            }
+        });
+        
+        // Drag and drop events
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+        
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+        
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            
+            if (e.dataTransfer.files.length) {
+                fileInput.files = e.dataTransfer.files;
+                analyzeButton.disabled = false;
+            }
+        });
+        
+        // Form submission
+        document.getElementById('uploadForm').addEventListener('submit', () => {
+            if (fileInput.files.length === 0) {
+                alert('Please select an image file first.');
+                return false;
+            }
+            
+            // Show loading state
+            analyzeButton.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status"></span>Analyzing...';
+            analyzeButton.disabled = true;
+        });
+    </script>
+</body>
+</html>

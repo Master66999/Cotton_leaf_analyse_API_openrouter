@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhanced OpenAI Analysis - Cotton Leaf Disease Analyzer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #0d6efd, #6610f2);
+            --recovery-gradient: linear-gradient(135deg, #28a745, #20c997);
+            --prevention-gradient: linear-gradient(135deg, #ffc107, #fd7e14);
+            --fertilizer-gradient: linear-gradient(135deg, #fff3cd, #ffeaa7);
+            --crop-gradient: linear-gradient(135deg, #d1ecf1, #bee5eb);
+            --openai-gradient: linear-gradient(135deg, #19c37d, #10a37f);
+            --error-gradient: linear-gradient(135deg, #dc3545, #bd2130);
+        }
+        
+        .result-card {
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+            overflow: hidden;
+            border: none;
+        }
+        
+        .disease-image {
+            max-height: 300px;
+            object-fit: contain;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .openai-badge {
+            background: var(--openai-gradient);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .error-badge {
+            background: var(--error-gradient);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .expertise-level {
+            background: rgba(25, 195, 125, 0.1);
+            border: 2px solid #19c37d;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px 0;
+        }
+        
+        .detailed-section {
+            background: rgba(255,255,255,0.8);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .symptom-list li {
+            margin-bottom: 12px;
+            padding-left: 15px;
+            position: relative;
+        }
+        
+        .symptom-list li:before {
+            content: "•";
+            color: #19c37d;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        .recovery-step, .prevention-step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+            padding: 20px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.7);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .recovery-step:hover, .prevention-step:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .step-number {
+            background: var(--openai-gradient);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            flex-shrink: 0;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .confidence-badge {
+            font-size: 1.3rem;
+            padding: 8px 15px;
+        }
+        
+        .section-divider {
+            border-top: 3px solid rgba(0,0,0,0.05);
+            margin: 3rem 0;
+            position: relative;
+        }
+        
+        .section-divider:after {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: #19c37d;
+            border-radius: 50%;
+        }
+        
+        .disease-header {
+            background: var(--openai-gradient);
+            color: white;
+            border-radius: 20px 20px 0 0;
+            padding: 2rem;
+        }
+        
+        .error-header {
+            background: var(--error-gradient);
+            color: white;
+            border-radius: 20px 20px 0 0;
+            padding: 2rem;
+        }
+        
+        .recovery-card {
+            background: var(--recovery-gradient);
+            color: white;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        
+        .prevention-card {
+            background: var(--prevention-gradient);
+            color: white;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        
+        .fertilizer-card {
+            background: var(--fertilizer-gradient);
+            border-radius: 15px;
+            overflow: hidden;
+            border-left: 5px solid #ffc107;
+        }
+        
+        .crop-card {
+            background: var(--crop-gradient);
+            border-radius: 15px;
+            overflow: hidden;
+            border-left: 5px solid #0dcaf0;
+        }
+        
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .feature-highlight {
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .technical-info {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 15px;
+            padding: 20px;
+        }
+        
+        .nav-tabs .nav-link {
+            border: none;
+            color: #6c757d;
+            font-weight: 500;
+            padding: 15px 25px;
+        }
+        
+        .nav-tabs .nav-link.active {
+            color: #19c37d;
+            background: white;
+            border: none;
+            border-bottom: 3px solid #19c37d;
+            border-radius: 10px 10px 0 0;
+        }
+        
+        .tab-content {
+            background: white;
+            border-radius: 0 15px 15px 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .progress-bar-custom {
+            height: 10px;
+            border-radius: 5px;
+        }
+        
+        .badge-confidence {
+            background: rgba(255,255,255,0.2);
+            font-size: 1rem;
+        }
+        
+        .quality-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        
+        .quality-excellent { background-color: #28a745; }
+        .quality-good { background-color: #ffc107; }
+        .quality-fair { background-color: #fd7e14; }
+        .quality-poor { background-color: #dc3545; }
+        
+        .data-section {
+            margin-bottom: 30px;
+        }
+        
+        .data-section h4 {
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .data-item {
+            margin-bottom: 15px;
+        }
+        
+        .data-item h5 {
+            color: #0d6efd;
+            margin-bottom: 8px;
+        }
+        
+        .no-data-message {
+            text-align: center;
+            padding: 2rem;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <div class="container py-5">
+        <!-- Header -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <h1 class="display-4 fw-bold text-primary text-center">
+                    <i class="fas fa-brain me-3"></i>Enhanced OpenAI Analysis
+                </h1>
+                <p class="lead text-muted text-center">
+                    Comprehensive AI-powered cotton disease analysis with expert-level recommendations
+                </p>
+            </div>
+        </div>
+        
+        <!-- Result Card -->
+        <div class="card result-card mb-5">
+            <!-- Disease Header -->
+            {% if result.disease_analysis.error %}
+            <div class="error-header">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <h2 class="mb-0">
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            Analysis Error
+                        </h2>
+                        <p class="mb-0 mt-2 opacity-75">OpenAI analysis could not be completed</p>
+                    </div>
+                    <div class="col-md-4 text-end">
+                        <span class="error-badge">
+                            <i class="fas fa-times-circle me-1"></i>Error
+                        </span>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="disease-header">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <h2 class="mb-0">
+                            {% if result.disease_analysis.disease_identification %}
+                                {{ result.disease_analysis.disease_identification.primary_disease | title }}
+                            {% else %}
+                                Disease Analysis
+                            {% endif %}
+                        </h2>
+                        <p class="mb-0 mt-2 opacity-75">
+                            {% if result.disease_analysis.disease_identification %}
+                                {{ result.disease_analysis.disease_identification.scientific_name }}
+                            {% else %}
+                                Expert-level disease identification
+                            {% endif %}
+                        </p>
+                    </div>
+                    <div class="col-md-4 text-end">
+                        <span class="openai-badge">
+                            <i class="fas fa-robot me-1"></i>OpenAI Enhanced
+                        </span>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+            
+            <div class="card-body p-4">
+                {% if result.disease_analysis.error %}
+                <!-- Error Display -->
+                <div class="alert alert-danger">
+                    <h4><i class="fas fa-exclamation-circle me-2"></i>Analysis Error</h4>
+                    <p>{{ result.disease_analysis.error }}</p>
+                    <p class="mb-0">Please try again or contact support if the issue persists.</p>
+                </div>
+                {% else %}
+                <!-- Main Content -->
+                <div class="row">
+                    <!-- Image Section -->
+                    <div class="col-lg-4 mb-4 mb-lg-0">
+                        <div class="text-center">
+                            <h5 class="mb-3"><i class="fas fa-image me-2"></i>Original Image</h5>
+                            <img src="/{{ result.image_path }}" class="img-fluid disease-image mb-3" alt="Cotton leaf image">
+                            
+                            {% if result.enhanced_image_path and result.enhanced_image_path != result.image_path %}
+                            <h5 class="mb-3"><i class="fas fa-magic me-2"></i>Enhanced Image</h5>
+                            <img src="/{{ result.enhanced_image_path }}" class="img-fluid disease-image" alt="Enhanced cotton leaf image">
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Confidence Section -->
+                        {% if result.disease_analysis.disease_identification and result.disease_analysis.disease_identification.confidence_percentage %}
+                        <div class="mt-4">
+                            <h5 class="mb-3"><i class="fas fa-chart-line me-2"></i>Analysis Confidence</h5>
+                            <div class="progress mb-2">
+                                <div class="progress-bar progress-bar-custom bg-primary" 
+                                     role="progressbar" 
+                                     aria-valuenow="{{ result.disease_analysis.disease_identification.confidence_percentage }}" 
+                                     aria-valuemin="0" 
+                                     aria-valuemax="100">
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                <span class="badge bg-primary confidence-badge">
+                                    {{ result.disease_analysis.disease_identification.confidence_percentage }}% Confidence
+                                </span>
+                            </div>
+                        </div>
+                        {% endif %}
+                        
+                        <!-- Quality Assessment -->
+                        {% if result.quality_assessment %}
+                        <div class="mt-4">
+                            <h5 class="mb-3"><i class="fas fa-clipboard-check me-2"></i>Report Quality</h5>
+                            <div class="d-flex align-items-center">
+                                <span class="quality-indicator quality-{{ result.quality_assessment.assessment }}"></span>
+                                <span class="fw-bold text-capitalize">{{ result.quality_assessment.assessment.replace("_", " ") | title }}</span>
+                            </div>
+                            <div class="small text-muted mt-2">
+                                Quality Score: {{ "%.2f"|format(result.quality_assessment.overall_quality_score * 100) }}%
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Analysis Section -->
+                    <div class="col-lg-8">
+                        <!-- Navigation Tabs -->
+                        <ul class="nav nav-tabs mb-4" id="analysisTabs" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="diagnosis-tab" data-bs-toggle="tab" data-bs-target="#diagnosis" type="button" role="tab">
+                                    <i class="fas fa-diagnoses me-2"></i>Diagnosis
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="recovery-tab" data-bs-toggle="tab" data-bs-target="#recovery" type="button" role="tab">
+                                    <i class="fas fa-heartbeat me-2"></i>Recovery
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="prevention-tab" data-bs-toggle="tab" data-bs-target="#prevention" type="button" role="tab">
+                                    <i class="fas fa-shield-alt me-2"></i>Prevention
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="fertilizer-tab" data-bs-toggle="tab" data-bs-target="#fertilizer" type="button" role="tab">
+                                    <i class="fas fa-seedling me-2"></i>Fertilizer
+                                </button>
+                            </li>
+                        </ul>
+                        
+                        <!-- Tab Content -->
+                        <div class="tab-content" id="analysisTabContent">
+                            <!-- Diagnosis Tab -->
+                            <div class="tab-pane fade show active" id="diagnosis" role="tabpanel">
+                                {% if result.disease_analysis.disease_identification %}
+                                <div class="detailed-section">
+                                    <h4 class="mb-4"><i class="fas fa-stethoscope me-2"></i>Disease Identification</h4>
+                                    
+                                    <div class="row mb-4">
+                                        <div class="col-md-6">
+                                            <h5>Primary Disease</h5>
+                                            <p class="fs-5 fw-bold text-primary">
+                                                {{ result.disease_analysis.disease_identification.primary_disease | title }}
+                                            </p>
+                                            
+                                            {% if result.disease_analysis.disease_identification.scientific_name %}
+                                            <h5>Scientific Name</h5>
+                                            <p>{{ result.disease_analysis.disease_identification.scientific_name }}</p>
+                                            {% endif %}
+                                        </div>
+                                        
+                                        <div class="col-md-6">
+                                            <h5>Confidence Level</h5>
+                                            <p class="fs-5 fw-bold">
+                                                {{ result.disease_analysis.disease_identification.confidence_percentage }}%
+                                            </p>
+                                            
+                                            {% if result.disease_analysis.disease_identification.secondary_possibilities %}
+                                            <h5>Other Possibilities</h5>
+                                            <ul class="symptom-list">
+                                                {% for possibility in result.disease_analysis.disease_identification.secondary_possibilities %}
+                                                <li>{{ possibility }}</li>
+                                                {% endfor %}
+                                            </ul>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    
+                                    {% if result.disease_analysis.disease_identification.reasoning %}
+                                    <div class="expertise-level">
+                                        <h5><i class="fas fa-user-md me-2"></i>Expert Reasoning</h5>
+                                        <p class="mb-0">{{ result.disease_analysis.disease_identification.reasoning }}</p>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                                {% endif %}
+                                
+                                {% if result.disease_analysis.visual_symptoms %}
+                                <div class="detailed-section">
+                                    <h4 class="mb-4"><i class="fas fa-eye me-2"></i>Visual Symptoms</h4>
+                                    
+                                    {% if result.disease_analysis.visual_symptoms.observed_symptoms %}
+                                    <div class="mb-4">
+                                        <h5>Observed Symptoms</h5>
+                                        <ul class="symptom-list">
+                                            {% for symptom in result.disease_analysis.visual_symptoms.observed_symptoms %}
+                                            <li>{{ symptom }}</li>
+                                            {% endfor %}
+                                        </ul>
+                                    </div>
+                                    {% endif %}
+                                    
+                                    {% if result.disease_analysis.visual_symptoms.affected_areas %}
+                                    <div class="mb-4">
+                                        <h5>Affected Areas</h5>
+                                        <ul class="symptom-list">
+                                            {% for area in result.disease_analysis.visual_symptoms.affected_areas %}
+                                            <li>{{ area }}</li>
+                                            {% endfor %}
+                                        </ul>
+                                    </div>
+                                    {% endif %}
+                                    
+                                    {% if result.disease_analysis.visual_symptoms.severity_level %}
+                                    <div class="mb-4">
+                                        <h5>Severity Level</h5>
+                                        <p class="fs-5 fw-bold text-warning">
+                                            {{ result.disease_analysis.visual_symptoms.severity_level }}
+                                        </p>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                                {% endif %}
+                                
+                                {% if result.disease_analysis.detailed_description %}
+                                <div class="detailed-section">
+                                    <h4 class="mb-4"><i class="fas fa-book-medical me-2"></i>Detailed Description</h4>
+                                    
+                                    {% if result.disease_analysis.detailed_description.disease_overview %}
+                                    <div class="mb-4">
+                                        <h5>Disease Overview</h5>
+                                        <p>{{ result.disease_analysis.detailed_description.disease_overview }}</p>
+                                    </div>
+                                    {% endif %}
+                                    
+                                    {% if result.disease_analysis.detailed_description.causal_agent %}
+                                    <div class="mb-4">
+                                        <h5>Causal Agent</h5>
+                                        <p>{{ result.disease_analysis.detailed_description.causal_agent }}</p>
+                                    </div>
+                                    {% endif %}
+                                    
+                                    {% if result.disease_analysis.detailed_description.transmission_method %}
+                                    <div class="mb-4">
+                                        <h5>Transmission Method</h5>
+                                        <p>{{ result.disease_analysis.detailed_description.transmission_method }}</p>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                                {% endif %}
+                            </div>
+                            
+                            <!-- Recovery Tab -->
+                            <div class="tab-pane fade" id="recovery" role="tabpanel">
+                                {% if result.disease_analysis.immediate_treatment %}
+                                <div class="recovery-card p-4 mb-4">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <i class="fas fa-first-aid fa-2x me-3"></i>
+                                        <div>
+                                            <h3 class="mb-0">Immediate Treatment</h3>
+                                            <p class="mb-0 opacity-75">Urgent actions to take now</p>
+                                        </div>
+                                    </div>
+                                    
+                                    {% if result.disease_analysis.immediate_treatment.urgent_actions %}
+                                    <div class="mb-4">
+                                        <h5>Urgent Actions</h5>
+                                        {% for action in result.disease_analysis.immediate_treatment.urgent_actions %}
+                                        <div class="recovery-step">
+                                            <div class="step-number">{{ loop.index }}</div>
+                                            <div>
+                                                <p class="mb-0">{{ action }}</p>
+                                            </div>
+                                        </div>
+                                        {% endfor %}
+                                    </div>
+                                    {% endif %}
+                                    
+                                    {% if result.disease_analysis.immediate_treatment.chemical_treatments %}
+                                    <div class="mb-4">
+                                        <h5>Chemical Treatments</h5>
+                                        <ul class="symptom-list">
+                                            {% for treatment in result.disease_analysis.immediate_treatment.chemical_treatments %}
+                                            <li>{{ treatment }}</li>
+                                            {% endfor %}
+                                        </ul>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                                {% endif %}
+                                
+                                {% if result.action_plan %}
+                                <div class="detailed-section">
+                                    <h4 class="mb-4"><i class="fas fa-calendar-alt me-2"></i>Action Plan</h4>
+                                    
+                                    {% if result.action_plan.immediate_actions_24h %}
+                                    <div class="mb-4">
+                                        <h5>Immediate Actions (24 Hours)</h5>
+                                        <div class="row">
+                                            {% for key, action in result.action_plan.immediate_actions_24h.items() %}
+                                            {% if key != 'equipment_needed' and key != 'supplies_needed' and key != 'estimated_cost' %}
+                                            <div class="col-md-6 mb-3">
+                                                <div class="feature-highlight">
+                                                    <h6 class="text-primary">{{ key.replace('_', ' ') | title }}</h6>
+                                                    <p class="mb-0">{{ action }}</p>
+                                                </div>
+                                            </div>
+                                            {% endif %}
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                                {% endif %}
+                            </div>
+                            
+                            <!-- Prevention Tab -->
+                            <div class="tab-pane fade" id="prevention" role="tabpanel">
+                                {% if result.prevention_strategies %}
+                                <div class="prevention-card p-4 mb-4">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <i class="fas fa-shield-virus fa-2x me-3"></i>
+                                        <div>
+                                            <h3 class="mb-0">Prevention Strategies</h3>
+                                            <p class="mb-0 opacity-75">Long-term protection for your crop</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Check for OpenAI prevention strategies -->
+                                {% set prevention_data = result.prevention_strategies.openai_analysis if result.prevention_strategies.openai_analysis else result.prevention_strategies %}
+                                
+                                <!-- Cultural Practices Section -->
+                                {% if prevention_data.cultural_control or prevention_data.cultural_practices %}
+                                <div class="detailed-section">
+                                    <h4 class="mb-4"><i class="fas fa-tractor me-2"></i>Cultural Practices</h4>
+                                    
+                                    {% if prevention_data.cultural_control %}
+                                    <div class="mb-4">
+                                        <ul class="symptom-list">
+                                            {% for practice in prevention_data.cultural_control %}
+                                            <li>{{ practice }}</li>
+                                            {% endfor %}
+                                        </ul>
+                                    </div>
+                                    {% endif %}
+                                    
+                                    {% if prevention_data.cultural_practices %}
+                                    <div class="mb-4">
+                                        <ul class="symptom-list">
+                                            {% for practice in prevention_data.cultural_practices %}
+                                            <li>{{ practice }}</li>
+                                            {% endfor %}
+                                        </ul>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                                {% endif %}
+                                
+                                <!-- Chemical Prevention Section -->
+                                {% if prevention_data.chemical_prevention or prevention_data.preventive_sprays %}
+                                <div class="detailed-section">
+                                    <h4 class="mb-4"><i class="fas fa-flask me-2"></i>Chemical Prevention</h4>
+                                    
+                                    {% if prevention_data.chemical_prevention %}
+                                    <div class="mb-4">
+                                        <ul class="symptom-list">
+                                            {% for prevention in prevention_data.chemical_prevention %}
+                                            <li>{{ prevention }}</li>
+                                            {% endfor %}
+                                        </ul>
+                                    </div>
+                                    {% endif %}
+                                    
+                                    {% if prevention_data.preventive_sprays %}
+                                    <div class="mb-4">
+                                        <ul class="symptom-list">
+                                            {% for spray in prevention_data.preventive_sprays %}
+                                            <li>{{ spray }}</li>
+                                            {% endfor %}
+                                        </ul>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                                {% endif %}
+                                
+                                <!-- Biological Control Section -->
+                                {% if prevention_data.biological_control %}
+                                <div class="detailed-section">
+                                    <h4 class="mb-4"><i class="fas fa-bug me-2"></i>Biological Control</h4>
+                                    
+                                    <div class="mb-4">
+                                        <ul class="symptom-list">
+                                            {% for control in prevention_data.biological_control %}
+                                            <li>{{ control }}</li>
+                                            {% endfor %}
+                                        </ul>
+                                    </div>
+                                </div>
+                                {% endif %}
+                                
+                                <!-- Resistant Varieties Section -->
+                                {% if prevention_data.resistant_varieties %}
+                                <div class="detailed-section">
+                                    <h4 class="mb-4"><i class="fas fa-seedling me-2"></i>Resistant Varieties</h4>
+                                    
+                                    <div class="mb-4">
+                                        <ul class="symptom-list">
+                                            {% for variety in prevention_data.resistant_varieties %}
+                                            <li>{{ variety }}</li>
+                                            {% endfor %}
+                                        </ul>
+                                    </div>
+                                </div>
+                                {% endif %}
+                                
+                                <!-- Field Management Section -->
+                                {% if prevention_data.field_management %}
+                                <div class="detailed-section">
+                                    <h4 class="mb-4"><i class="fas fa-tasks me-2"></i>Field Management</h4>
+                                    
+                                    <div class="mb-4">
+                                        <ul class="symptom-list">
+                                            {% for management in prevention_data.field_management %}
+                                            <li>{{ management }}</li>
+                                            {% endfor %}
+                                        </ul>
+                                    </div>
+                                </div>
+                                {% endif %}
+                                
+                                {% else %}
+                                <div class="no-data-message">
+                                    <h4><i class="fas fa-info-circle me-2"></i>No Prevention Data Available</h4>
+                                    <p>Prevention strategies are not available for this analysis.</p>
+                                </div>
+                                {% endif %}
+                            </div>
+                            
+                            <!-- Fertilizer Tab -->
+                            <div class="tab-pane fade" id="fertilizer" role="tabpanel">
+                                {% if result.fertilizer_recommendations %}
+                                <div class="fertilizer-card p-4 mb-4">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <i class="fas fa-seedling fa-2x me-3"></i>
+                                        <div>
+                                            <h3 class="mb-0">Fertilizer Recommendations</h3>
+                                            <p class="mb-0 opacity-75">Nutritional support for recovery</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                {% if result.fertilizer_recommendations.immediate_treatment %}
+                                <div class="detailed-section">
+                                    <h4 class="mb-4"><i class="fas fa-bolt me-2"></i>Immediate Treatment</h4>
+                                    
+                                    {% if result.fertilizer_recommendations.immediate_treatment.primary_fertilizer %}
+                                    <div class="mb-4">
+                                        <h5>Primary Fertilizer</h5>
+                                        <p class="fs-5 fw-bold text-success">
+                                            {{ result.fertilizer_recommendations.immediate_treatment.primary_fertilizer }}
+                                        </p>
+                                    </div>
+                                    {% endif %}
+                                    
+                                    {% if result.fertilizer_recommendations.immediate_treatment.application_rate %}
+                                    <div class="mb-4">
+                                        <h5>Application Rate</h5>
+                                        <p>{{ result.fertilizer_recommendations.immediate_treatment.application_rate }}</p>
+                                    </div>
+                                    {% endif %}
+                                    
+                                    {% if result.fertilizer_recommendations.immediate_treatment.application_method %}
+                                    <div class="mb-4">
+                                        <h5>Application Method</h5>
+                                        <p>{{ result.fertilizer_recommendations.immediate_treatment.application_method }}</p>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                                {% endif %}
+                                
+                                {% if result.fertilizer_recommendations.nutritional_correction %}
+                                <div class="detailed-section">
+                                    <h4 class="mb-4"><i class="fas fa-atom me-2"></i>Nutritional Correction</h4>
+                                    
+                                    {% if result.fertilizer_recommendations.nutritional_correction.macro_nutrients %}
+                                    <div class="mb-4">
+                                        <h5>Macro Nutrients</h5>
+                                        <div class="row">
+                                            {% for nutrient, details in result.fertilizer_recommendations.nutritional_correction.macro_nutrients.items() %}
+                                            <div class="col-md-4 mb-3">
+                                                <div class="feature-highlight">
+                                                    <h6 class="text-primary text-capitalize">{{ nutrient }}</h6>
+                                                    <p class="mb-1"><strong>Form:</strong> {{ details.form }}</p>
+                                                    <p class="mb-1"><strong>Rate:</strong> {{ details.application_rate }}</p>
+                                                    <p class="mb-0"><strong>Timing:</strong> {{ details.timing }}</p>
+                                                </div>
+                                            </div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                                {% endif %}
+                                {% else %}
+                                <div class="no-data-message">
+                                    <h4><i class="fas fa-info-circle me-2"></i>No Fertilizer Data Available</h4>
+                                    <p>Fertilizer recommendations are not available for this analysis.</p>
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+                
+                <!-- Back Button -->
+                <div class="text-center mt-5">
+                    <button id="exportPdfBtn" class="btn btn-success btn-lg me-3">
+                        <i class="fas fa-file-pdf me-2"></i>Export to PDF
+                    </button>
+                    <a href="/" class="btn btn-primary btn-lg">
+                        <i class="fas fa-arrow-left me-2"></i>Back to Upload
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Store result data for PDF export in a JavaScript variable -->
+        <script id="pdfData" type="application/json">{{ result | tojson }}</script>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Set progress bar width based on confidence percentage
+        document.addEventListener('DOMContentLoaded', function() {
+            const progressBar = document.querySelector('.progress-bar');
+            if (progressBar) {
+                const confidenceValue = progressBar.getAttribute('aria-valuenow');
+                if (confidenceValue) {
+                    progressBar.style.width = confidenceValue + '%';
+                }
+            }
+            
+            // PDF Export functionality
+            document.getElementById('exportPdfBtn').addEventListener('click', function() {
+                // Show loading indicator
+                const btn = this;
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Generating PDF...';
+                btn.disabled = true;
+                
+                try {
+                    // Get the result data from the script tag
+                    const pdfDataScript = document.getElementById('pdfData');
+                    const jsonData = pdfDataScript.textContent;
+                    
+                    if (!jsonData) {
+                        throw new Error('No data found for PDF generation');
+                    }
+                    
+                    // Parse the JSON data
+                    const resultData = JSON.parse(jsonData);
+                    
+                    // Log the data for debugging (remove in production)
+                    console.log('Sending data to PDF endpoint:', resultData);
+                    
+                    // Send data to the server to generate PDF
+                    fetch('/export_pdf', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(resultData)
+                    })
+                    .then(response => {
+                        if (response.ok) {
+                            return response.blob();
+                        } else {
+                            return response.text().then(text => {
+                                throw new Error(`Server error ${response.status}: ${text}`);
+                            });
+                        }
+                    })
+                    .then(blob => {
+                        // Create a download link
+                        const url = window.URL.createObjectURL(blob);
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = 'cotton_disease_analysis.pdf';
+                        document.body.appendChild(a);
+                        a.click();
+                        a.remove();
+                        window.URL.revokeObjectURL(url);
+                        
+                        // Restore button
+                        btn.innerHTML = originalText;
+                        btn.disabled = false;
+                    })
+                    .catch(error => {
+                        console.error('PDF Generation Error:', error);
+                        alert('Failed to generate PDF: ' + error.message + '. Please try again.');
+                        
+                        // Restore button
+                        btn.innerHTML = originalText;
+                        btn.disabled = false;
+                    });
+                } catch (error) {
+                    console.error('PDF Generation Error:', error);
+                    alert('Failed to prepare data for PDF generation: ' + error.message);
+                    
+                    // Restore button
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhanced Dashboard - Cotton Leaf Disease Analyzer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .stat-card {
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            border: none;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .chart-container {
+            height: 300px;
+        }
+        
+        .recent-analysis-item {
+            border-left: 4px solid #0d6efd;
+            padding-left: 15px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .recent-analysis-item:hover {
+            background-color: rgba(13, 110, 253, 0.05);
+            border-left-width: 6px;
+        }
+        
+        .sidebar {
+            background: linear-gradient(135deg, #0d6efd, #6610f2);
+            color: white;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        
+        .nav-link {
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 5px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: white;
+            background-color: rgba(255,255,255,0.1);
+        }
+        
+        .main-content {
+            background-color: #f8f9fa;
+        }
+        
+        .section-title {
+            border-bottom: 2px solid #0d6efd;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .dataset-table th {
+            background-color: #e9ecef;
+            font-weight: 600;
+        }
+        
+        .training-log {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            max-height: 300px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+        
+        .settings-group {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .progress-bar-custom {
+            height: 20px;
+            border-radius: 10px;
+        }
+        
+        .tab-content {
+            background: white;
+            border-radius: 0 10px 10px 10px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .data-table {
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .action-buttons .btn {
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .footer {
+            background-color: white;
+            border-top: 1px solid #e9ecef;
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+        
+        .training-status-card {
+            transition: all 0.3s ease;
+        }
+        
+        .training-status-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-lg-2 sidebar p-4">
+                <h2 class="mb-4">
+                    <i class="fas fa-seedling me-2"></i>Cotton Analyzer
+                </h2>
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('dashboard') }}">
+                            <i class="fas fa-chart-line me-2"></i>Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('index') }}">
+                            <i class="fas fa-camera me-2"></i>Analyze Leaf
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#dataset-manager" data-bs-toggle="tab">
+                            <i class="fas fa-database me-2"></i>Dataset Manager
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#model-training" data-bs-toggle="tab">
+                            <i class="fas fa-brain me-2"></i>Model Training
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#settings" data-bs-toggle="tab">
+                            <i class="fas fa-cog me-2"></i>Settings
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Main Content -->
+            <div class="col-lg-10 main-content p-4">
+                <!-- Header -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <h1 class="display-5 fw-bold text-primary">
+                            <i class="fas fa-cogs me-3"></i>System Management Dashboard
+                        </h1>
+                        <p class="lead text-muted">
+                            Manage datasets, train models, and configure system settings
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Tab Content -->
+                <div class="tab-content">
+                    <!-- Dataset Manager Tab -->
+                    <div class="tab-pane fade show active" id="dataset-manager">
+                        <h3 class="section-title">
+                            <i class="fas fa-database me-2"></i>Dataset Manager
+                        </h3>
+                        
+                        <!-- Dataset Stats Cards -->
+                        <div class="row mb-4">
+                            <div class="col-md-3 mb-4">
+                                <div class="card stat-card bg-primary text-white h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title">
+                                            <i class="fas fa-images me-2"></i>Total Images
+                                        </h5>
+                                        <h2 class="mb-0">{{ dataset_stats.total_images }}</h2>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-3 mb-4">
+                                <div class="card stat-card bg-success text-white h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title">
+                                            <i class="fas fa-check-circle me-2"></i>Healthy
+                                        </h5>
+                                        <h2 class="mb-0">{{ dataset_stats.class_distribution.healthy }}</h2>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-3 mb-4">
+                                <div class="card stat-card bg-warning text-white h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title">
+                                            <i class="fas fa-bacteria me-2"></i>Bacterial Blight
+                                        </h5>
+                                        <h2 class="mb-0">{{ dataset_stats.class_distribution.bacterial_blight }}</h2>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-3 mb-4">
+                                <div class="card stat-card bg-danger text-white h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title">
+                                            <i class="fas fa-virus me-2"></i>Curl Virus
+                                        </h5>
+                                        <h2 class="mb-0">{{ dataset_stats.class_distribution.curl_virus }}</h2>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Dataset Distribution Chart -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h5 class="card-title section-title">
+                                            <i class="fas fa-chart-pie me-2"></i>Dataset Distribution
+                                        </h5>
+                                        <div class="chart-container">
+                                            <canvas id="datasetChart" 
+                                                    data-bacterial="{{ dataset_stats.class_distribution.bacterial_blight }}"
+                                                    data-curl="{{ dataset_stats.class_distribution.curl_virus }}"
+                                                    data-fusarium="{{ dataset_stats.class_distribution.fussarium_wilt }}"
+                                                    data-healthy="{{ dataset_stats.class_distribution.healthy }}">
+                                            </canvas>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Recent Additions -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <div class="card data-table">
+                                    <div class="card-body">
+                                        <h5 class="card-title section-title">
+                                            <i class="fas fa-history me-2"></i>Recent Additions
+                                        </h5>
+                                        <div class="table-responsive">
+                                            <table class="table table-striped dataset-table">
+                                                <thead>
+                                                    <tr>
+                                                        <th>ID</th>
+                                                        <th>Class</th>
+                                                        <th>Split</th>
+                                                        <th>Confidence</th>
+                                                        <th>User Corrected</th>
+                                                        <th>Date Added</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    {% for image in dataset_stats.recent_additions %}
+                                                    <tr>
+                                                        <td>{{ image.id[:8] }}</td>
+                                                        <td>{{ image.class }}</td>
+                                                        <td>{{ image.split }}</td>
+                                                        <td>{{ image.confidence }}%</td>
+                                                        <td>
+                                                            {% if image.user_corrected %}
+                                                                <span class="badge bg-success">Yes</span>
+                                                            {% else %}
+                                                                <span class="badge bg-secondary">No</span>
+                                                            {% endif %}
+                                                        </td>
+                                                        <td>{{ image.added_at[:10] }}</td>
+                                                    </tr>
+                                                    {% endfor %}
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Dataset Actions -->
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h5 class="card-title section-title">
+                                            <i class="fas fa-tasks me-2"></i>Dataset Actions
+                                        </h5>
+                                        <div class="d-flex flex-wrap gap-2 action-buttons">
+                                            <button class="btn btn-primary">
+                                                <i class="fas fa-file-export me-2"></i>Export Dataset
+                                            </button>
+                                            <button class="btn btn-success">
+                                                <i class="fas fa-sync-alt me-2"></i>Refresh Statistics
+                                            </button>
+                                            <button class="btn btn-warning">
+                                                <i class="fas fa-balance-scale me-2"></i>Balance Dataset
+                                            </button>
+                                            <button class="btn btn-danger">
+                                                <i class="fas fa-trash-alt me-2"></i>Clean Dataset
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Model Training Tab -->
+                    <div class="tab-pane fade" id="model-training">
+                        <h3 class="section-title">
+                            <i class="fas fa-brain me-2"></i>Model Training
+                        </h3>
+                        
+                        <!-- Training Status -->
+                        <div class="row mb-4">
+                            <div class="col-md-4 mb-4">
+                                <div class="card stat-card bg-info text-white h-100 training-status-card">
+                                    <div class="card-body">
+                                        <h5 class="card-title">
+                                            <i class="fas fa-microchip me-2"></i>Model Status
+                                        </h5>
+                                        <h2 class="mb-0">Ready</h2>
+                                        <small><i class="far fa-calendar me-1"></i>Last trained: 2025-10-01</small>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-4 mb-4">
+                                <div class="card stat-card bg-success text-white h-100 training-status-card">
+                                    <div class="card-body">
+                                        <h5 class="card-title">
+                                            <i class="fas fa-database me-2"></i>Training Data
+                                        </h5>
+                                        <h2 class="mb-0">{{ dataset_stats.total_images }}</h2>
+                                        <small><i class="fas fa-images me-1"></i>images available</small>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-4 mb-4">
+                                <div class="card stat-card bg-warning text-white h-100 training-status-card">
+                                    <div class="card-body">
+                                        <h5 class="card-title">
+                                            <i class="fas fa-tachometer-alt me-2"></i>Accuracy
+                                        </h5>
+                                        <h2 class="mb-0">94.2%</h2>
+                                        <small><i class="fas fa-chart-line me-1"></i>on validation set</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Training Configuration -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h5 class="card-title section-title">
+                                            <i class="fas fa-cog me-2"></i>Training Configuration
+                                        </h5>
+                                        <form>
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="mb-3">
+                                                        <label class="form-label">Model Type</label>
+                                                        <select class="form-select">
+                                                            <option>GPT-2 Small</option>
+                                                            <option selected>GPT-2 Medium</option>
+                                                            <option>GPT-2 Large</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="mb-3">
+                                                        <label class="form-label">Epochs</label>
+                                                        <input type="number" class="form-control" value="3">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="mb-3">
+                                                        <label class="form-label">Batch Size</label>
+                                                        <input type="number" class="form-control" value="4">
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="mb-3">
+                                                        <label class="form-label">Learning Rate</label>
+                                                        <input type="text" class="form-control" value="5e-5">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="mb-3">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="useAugmentation" checked>
+                                                    <label class="form-check-label" for="useAugmentation">
+                                                        Use Data Augmentation
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <button type="button" class="btn btn-primary" id="startTraining">
+                                                <i class="fas fa-play me-2"></i>Start Training
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Training Progress -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h5 class="card-title section-title">
+                                            <i class="fas fa-chart-line me-2"></i>Training Progress
+                                        </h5>
+                                        <div class="mb-3">
+                                            <div class="d-flex justify-content-between">
+                                                <span><i class="fas fa-sync me-1"></i>Epoch 2/3</span>
+                                                <span>65%</span>
+                                            </div>
+                                            <div class="progress">
+                                                <div class="progress-bar progress-bar-custom bg-primary" 
+                                                     role="progressbar" 
+                                                     style="width: 65%" 
+                                                     aria-valuenow="65" 
+                                                     aria-valuemin="0" 
+                                                     aria-valuemax="100">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="table-responsive">
+                                            <table class="table table-striped">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Epoch</th>
+                                                        <th>Loss</th>
+                                                        <th>Accuracy</th>
+                                                        <th>Validation Loss</th>
+                                                        <th>Validation Accuracy</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td>1</td>
+                                                        <td>0.234</td>
+                                                        <td>92.1%</td>
+                                                        <td>0.256</td>
+                                                        <td>91.8%</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>2</td>
+                                                        <td>0.187</td>
+                                                        <td>93.5%</td>
+                                                        <td>0.212</td>
+                                                        <td>93.2%</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Training Log -->
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h5 class="card-title section-title">
+                                            <i class="fas fa-terminal me-2"></i>Training Log
+                                        </h5>
+                                        <div class="training-log">
+                                            <pre>[INFO] Initializing model: gpt2
+[INFO] Loading dataset with 2156 samples
+[INFO] Preparing training and validation splits
+[INFO] Starting training with 3 epochs
+[INFO] Epoch 1/3 - Loss: 0.234, Accuracy: 92.1%
+[INFO] Epoch 2/3 - Loss: 0.187, Accuracy: 93.5%
+[INFO] Validation accuracy improved from 91.8% to 93.2%</pre>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Settings Tab -->
+                    <div class="tab-pane fade" id="settings">
+                        <h3 class="section-title">
+                            <i class="fas fa-cog me-2"></i>System Settings
+                        </h3>
+                        
+                        <!-- General Settings -->
+                        <div class="settings-group">
+                            <h5 class="mb-3">
+                                <i class="fas fa-sliders-h me-2"></i>General Settings
+                            </h5>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Application Name</label>
+                                        <input type="text" class="form-control" value="Cotton Leaf Disease Analyzer">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Default Model</label>
+                                        <select class="form-select">
+                                            <option>CNN + YOLOv8 + LLM</option>
+                                            <option>CNN Only</option>
+                                            <option>LLM Only</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="enableShadowRemoval" checked>
+                                    <label class="form-check-label" for="enableShadowRemoval">
+                                        Enable Shadow Removal
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="enableDatasetExpansion" checked>
+                                    <label class="form-check-label" for="enableDatasetExpansion">
+                                        Enable Dataset Expansion
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Model Settings -->
+                        <div class="settings-group">
+                            <h5 class="mb-3">
+                                <i class="fas fa-brain me-2"></i>Model Settings
+                            </h5>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">CNN Model Path</label>
+                                        <input type="text" class="form-control" value="/models/cnn_model.pth">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">YOLO Model Path</label>
+                                        <input type="text" class="form-control" value="/models/yolo_model.pt">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">LLM Model Path</label>
+                                <input type="text" class="form-control" value="/models/llm_model">
+                            </div>
+                            <div class="mb-3">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="enableLLM" checked>
+                                    <label class="form-check-label" for="enableLLM">
+                                        Enable LLM Analysis
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Data Settings -->
+                        <div class="settings-group">
+                            <h5 class="mb-3">
+                                <i class="fas fa-database me-2"></i>Data Settings
+                            </h5>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Dataset Storage Path</label>
+                                        <input type="text" class="form-control" value="/expanded_dataset">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Backup Path</label>
+                                        <input type="text" class="form-control" value="/backups">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="autoBackup" checked>
+                                    <label class="form-check-label" for="autoBackup">
+                                        Enable Automatic Backups
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Backup Frequency</label>
+                                <select class="form-select">
+                                    <option>Daily</option>
+                                    <option selected>Weekly</option>
+                                    <option>Monthly</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <!-- Save Settings -->
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="d-flex justify-content-end">
+                                    <button class="btn btn-success">
+                                        <i class="fas fa-save me-2"></i>Save Settings
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Footer -->
+                <div class="footer">
+                    <div class="row">
+                        <div class="col-12 text-center text-muted">
+                            <p><i class="fas fa-microchip me-2"></i>Powered by Advanced CNN, YOLOv8, and LLM Technology</p>
+                            <p class="small"><i class="far fa-copyright me-1"></i>2025 Cotton Leaf Disease Analysis System</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Dataset distribution chart
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get chart element and data attributes
+            const chartElement = document.getElementById('datasetChart');
+            const bacterialBlight = parseInt(chartElement.dataset.bacterial);
+            const curlVirus = parseInt(chartElement.dataset.curl);
+            const fusariumWilt = parseInt(chartElement.dataset.fusarium);
+            const healthy = parseInt(chartElement.dataset.healthy);
+            
+            const ctx = chartElement.getContext('2d');
+            const datasetChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Bacterial Blight', 'Curl Virus', 'Fusarium Wilt', 'Healthy'],
+                    datasets: [{
+                        data: [bacterialBlight, curlVirus, fusariumWilt, healthy],
+                        backgroundColor: [
+                            '#dc3545',
+                            '#fd7e14',
+                            '#ffc107',
+                            '#28a745'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'right',
+                        }
+                    }
+                }
+            });
+            
+            // Tab navigation
+            const tabLinks = document.querySelectorAll('[data-bs-toggle="tab"]');
+            tabLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        // Remove active class from all tabs
+                        document.querySelectorAll('.tab-pane').forEach(tab => {
+                            tab.classList.remove('show', 'active');
+                        });
+                        // Add active class to target tab
+                        target.classList.add('show', 'active');
+                    }
+                });
+            });
+            
+            // Training button
+            const startTrainingBtn = document.getElementById('startTraining');
+            if (startTrainingBtn) {
+                startTrainingBtn.addEventListener('click', function() {
+                    alert('Training started! This is a simulation. In a real application, this would start the model training process.');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
